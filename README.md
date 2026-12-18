@@ -1,0 +1,19 @@
+# 111
+
+《人工智能》课程综合项目。
+
+## 目录
+
+- `day01/`：工程读通、接口约定与实现偏差清单
+- `day02/`：数据与特征工程
+- `ml/` `app/` `scripts/` `data/` `docs/` `reports/`：基线工程代码
+
+## 运行
+
+```bash
+cd day01
+pip install -r requirements.txt
+python scripts/smoke.py
+```
+
+大模型后端默认 `mock`，离线规则实现，无 GPU、无网络也能跑通。

@@ -1,0 +1,107 @@
+{
+  "split": "group_split_by_text(test_ratio=0.25, seed=7)",
+  "unique_texts": 121,
+  "n_texts": 900,
+  "results": {
+    "A. 基线单字(unigram)": {
+      "n_features": 153,
+      "n_train": 666,
+      "n_test": 234,
+      "nb": {
+        "acc": 0.8718,
+        "macro_f1": 0.8106,
+        "sec": 0.01
+      },
+      "knn3": {
+        "acc": 0.8932,
+        "macro_f1": 0.8936,
+        "sec": 0.05
+      },
+      "logreg": {
+        "acc": 0.8632,
+        "macro_f1": 0.8256,
+        "sec": 0.09
+      }
+    },
+    "B. 单字+二元(uni+bi)": {
+      "n_features": 452,
+      "n_train": 666,
+      "n_test": 234,
+      "nb": {
+        "acc": 0.7009,
+        "macro_f1": 0.727,
+        "sec": 0.0
+      },
+      "knn3": {
+        "acc": 0.8761,
+        "macro_f1": 0.8725,
+        "sec": 0.14
+      },
+      "logreg": {
+        "acc": 0.8632,
+        "macro_f1": 0.8616,
+        "sec": 0.28
+      }
+    },
+    "C. uni+bi+idf": {
+      "n_features": 452,
+      "n_train": 666,
+      "n_test": 234,
+      "nb": {
+        "acc": 0.7009,
+        "macro_f1": 0.727,
+        "sec": 0.0
+      },
+      "knn3": {
+        "acc": 0.9359,
+        "macro_f1": 0.9251,
+        "sec": 0.14
+      },
+      "logreg": {
+        "acc": 0.8761,
+        "macro_f1": 0.863,
+        "sec": 0.27
+      }
+    },
+    "D. uni+bi+idf+统计特征(采用方案)": {
+      "n_features": 457,
+      "n_train": 666,
+      "n_test": 234,
+      "nb": {
+        "acc": 0.7009,
+        "macro_f1": 0.727,
+        "sec": 0.0
+      },
+      "knn3": {
+        "acc": 0.9359,
+        "macro_f1": 0.9251,
+        "sec": 0.14
+      },
+      "logreg": {
+        "acc": 0.9402,
+        "macro_f1": 0.9299,
+        "sec": 0.28
+      }
+    },
+    "E. 只二元(bigram)": {
+      "n_features": 299,
+      "n_train": 666,
+      "n_test": 234,
+      "nb": {
+        "acc": 0.7009,
+        "macro_f1": 0.727,
+        "sec": 0.0
+      },
+      "knn3": {
+        "acc": 0.7949,
+        "macro_f1": 0.8253,
+        "sec": 0.11
+      },
+      "logreg": {
+        "acc": 0.8761,
+        "macro_f1": 0.863,
+        "sec": 0.19
+      }
+    }
+  }
+}
