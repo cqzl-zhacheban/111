@@ -1,0 +1,167 @@
+{
+  "generated_at": "2026-12-19 17:44:39",
+  "env": {
+    "python": "3.13.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.2",
+    "fastapi": "MISSING",
+    "uvicorn": "MISSING"
+  },
+  "data": {
+    "users": 320,
+    "items": 60,
+    "interactions": 5290,
+    "social_edges": 971,
+    "texts": 900,
+    "context": 5290,
+    "noise_ratio": 0.0499,
+    "label_dist": {
+      "privacy": 140,
+      "abuse": 170,
+      "ad": 190,
+      "normal": 400
+    },
+    "label_source_b": 76,
+    "inter_per_user_min": 0,
+    "inter_per_user_max": 60,
+    "inter_per_user_median": 11.0,
+    "cold_users_lt3": 10,
+    "cold_users_lt5": 38
+  },
+  "probe_mock_backend": {
+    "backend": "mock",
+    "base_url": "http://127.0.0.1:8000/v1",
+    "model": "Qwen2.5-7B-Instruct",
+    "expect": "mock 后端应为离线替身，base_url/model 不应指向 local 部署"
+  },
+  "probe_evidence": {
+    "text": "专业代写，第三章课后题包过，加微信详聊",
+    "evidence": "专业代写，第三章课后题包",
+    "is_substring": true,
+    "code_says": "抽证据: 命中关键词所在的连续片段",
+    "actual": "text[:12] 固定截断",
+    "keyword_hit": [
+      "代写"
+    ],
+    "keyword_missed": [
+      "微信",
+      "包过",
+      "加微信"
+    ]
+  },
+  "probe_llm_evidence_rate": {
+    "n": 200,
+    "evidence_in_text": "96/200",
+    "distinct_evidence": 46,
+    "top_evidence": [
+      [
+        "",
+        104
+      ],
+      [
+        "她的家庭住址我发群里了，",
+        8
+      ],
+      [
+        "刷单返利日结，学生优先",
+        7
+      ],
+      [
+        "宿舍 3 栋 402 钥",
+        7
+      ],
+      [
+        "专业代写，图书馆三楼自习",
+        4
+      ]
+    ]
+  },
+  "probe_socialmf_sign": {
+    "epochs": 15,
+    "alpha": 2.0,
+    "edge_dist_init": 0.5568,
+    "edge_dist_after": 3.2967,
+    "comment_says": "让关系紧密的用户向量彼此靠近",
+    "verdict": "距离变大 → 符号与注释相反"
+  },
+  "probe_logreg_l2": [
+    {
+      "l2": 0.0,
+      "w_norm": 8.2632,
+      "acc": 0.9111,
+      "macro_f1": 0.8999
+    },
+    {
+      "l2": 0.01,
+      "w_norm": 5.7768,
+      "acc": 0.9111,
+      "macro_f1": 0.8999
+    },
+    {
+      "l2": 0.1,
+      "w_norm": 1.504,
+      "acc": 0.4667,
+      "macro_f1": 0.2109
+    },
+    {
+      "l2": 1.0,
+      "w_norm": 0.2985,
+      "acc": 0.4489,
+      "macro_f1": 0.1549
+    },
+    {
+      "l2": 10.0,
+      "w_norm": 0.0216,
+      "acc": 0.4489,
+      "macro_f1": 0.1549
+    }
+  ],
+  "probe_choose_k": {
+    "k": 4,
+    "run1": [
+      0.0921,
+      189.2
+    ],
+    "run2": [
+      0.0921,
+      189.2
+    ],
+    "same_run": true,
+    "choose_k": [
+      [
+        2,
+        0.1432,
+        205.1
+      ],
+      [
+        3,
+        0.1158,
+        194.6
+      ],
+      [
+        4,
+        0.0921,
+        189.2
+      ]
+    ],
+    "note": "choose_k 每个 k 调两次 kmeans，返回的 silhouette 与 inertia 来自不同次运行"
+  },
+  "probe_text_features": {
+    "n_features": 254,
+    "sample_tokens": [
+      "一",
+      "一起",
+      "三",
+      "三楼",
+      "三章",
+      "不",
+      "不会",
+      "不错",
+      "专",
+      "专业"
+    ],
+    "has_bigram": true,
+    "comment": "词袋 + 二元特征"
+  },
+  "elapsed_sec": 1.0
+}

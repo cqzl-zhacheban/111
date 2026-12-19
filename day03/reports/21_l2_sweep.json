@@ -1,0 +1,118 @@
+{
+  "lr": 0.25,
+  "epochs": 480,
+  "rows": [
+    {
+      "impl": "buggy(基线实现)",
+      "l2": 0.0,
+      "acc": 0.9359,
+      "macro_f1": 0.9251,
+      "w_norm": 1002.0,
+      "diverged": false
+    },
+    {
+      "impl": "buggy(基线实现)",
+      "l2": 0.0001,
+      "acc": 0.9017,
+      "macro_f1": 0.8944,
+      "w_norm": 1069.0,
+      "diverged": false
+    },
+    {
+      "impl": "buggy(基线实现)",
+      "l2": 0.001,
+      "acc": 0.9402,
+      "macro_f1": 0.9299,
+      "w_norm": 1009.0,
+      "diverged": false
+    },
+    {
+      "impl": "buggy(基线实现)",
+      "l2": 0.01,
+      "acc": 0.6111,
+      "macro_f1": 0.3694,
+      "w_norm": 1023.0,
+      "diverged": false
+    },
+    {
+      "impl": "buggy(基线实现)",
+      "l2": 0.1,
+      "acc": 0.5513,
+      "macro_f1": 0.3282,
+      "w_norm": 734.0,
+      "diverged": false
+    },
+    {
+      "impl": "buggy(基线实现)",
+      "l2": 1.0,
+      "acc": 0.4744,
+      "macro_f1": 0.1609,
+      "w_norm": 450.4,
+      "diverged": false
+    },
+    {
+      "impl": "buggy(基线实现)",
+      "l2": 10.0,
+      "acc": 0.1538,
+      "macro_f1": 0.0667,
+      "w_norm": 1.598e+87,
+      "diverged": true
+    },
+    {
+      "impl": "fixed(修正)",
+      "l2": 0.0,
+      "acc": 0.9402,
+      "macro_f1": 0.9299,
+      "w_norm": 8.854,
+      "diverged": false
+    },
+    {
+      "impl": "fixed(修正)",
+      "l2": 0.0001,
+      "acc": 0.9402,
+      "macro_f1": 0.9299,
+      "w_norm": 8.811,
+      "diverged": false
+    },
+    {
+      "impl": "fixed(修正)",
+      "l2": 0.001,
+      "acc": 0.9402,
+      "macro_f1": 0.9299,
+      "w_norm": 8.447,
+      "diverged": false
+    },
+    {
+      "impl": "fixed(修正)",
+      "l2": 0.01,
+      "acc": 0.9402,
+      "macro_f1": 0.9299,
+      "w_norm": 5.914,
+      "diverged": false
+    },
+    {
+      "impl": "fixed(修正)",
+      "l2": 0.1,
+      "acc": 0.4744,
+      "macro_f1": 0.1609,
+      "w_norm": 1.493,
+      "diverged": false
+    },
+    {
+      "impl": "fixed(修正)",
+      "l2": 1.0,
+      "acc": 0.4744,
+      "macro_f1": 0.1609,
+      "w_norm": 0.1976,
+      "diverged": false
+    },
+    {
+      "impl": "fixed(修正)",
+      "l2": 10.0,
+      "acc": 0.4744,
+      "macro_f1": 0.1609,
+      "w_norm": 0.02039,
+      "diverged": false
+    }
+  ]
+}
