@@ -1,0 +1,708 @@
+{
+  "grid": {
+    "k": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "n_init": 10,
+    "seed": 42,
+    "iters": 100
+  },
+  "results": {
+    "row_l2": {
+      "rows": [
+        {
+          "k": 2,
+          "silhouette": 0.1415,
+          "inertia": 206.01,
+          "seed_agreement_mean": 0.9257,
+          "seed_agreement_min": 0.9218,
+          "cluster_sizes": [
+            163,
+            157
+          ],
+          "min_cluster_ratio": 0.4906,
+          "inertia_drop": null
+        },
+        {
+          "k": 3,
+          "silhouette": 0.1147,
+          "inertia": 197.83,
+          "seed_agreement_mean": 0.9335,
+          "seed_agreement_min": 0.913,
+          "cluster_sizes": [
+            82,
+            85,
+            153
+          ],
+          "min_cluster_ratio": 0.2562,
+          "inertia_drop": 0.0397
+        },
+        {
+          "k": 4,
+          "silhouette": 0.068,
+          "inertia": 195.3,
+          "seed_agreement_mean": 0.8153,
+          "seed_agreement_min": 0.7772,
+          "cluster_sizes": [
+            113,
+            53,
+            99,
+            55
+          ],
+          "min_cluster_ratio": 0.1656,
+          "inertia_drop": 0.0128
+        },
+        {
+          "k": 5,
+          "silhouette": 0.0805,
+          "inertia": 193.36,
+          "seed_agreement_mean": 0.8042,
+          "seed_agreement_min": 0.7901,
+          "cluster_sizes": [
+            79,
+            82,
+            20,
+            114,
+            25
+          ],
+          "min_cluster_ratio": 0.0625,
+          "inertia_drop": 0.0099
+        },
+        {
+          "k": 6,
+          "silhouette": 0.0485,
+          "inertia": 188.28,
+          "seed_agreement_mean": 0.8186,
+          "seed_agreement_min": 0.8091,
+          "cluster_sizes": [
+            6,
+            68,
+            47,
+            120,
+            14,
+            65
+          ],
+          "min_cluster_ratio": 0.0187,
+          "inertia_drop": 0.0263
+        },
+        {
+          "k": 7,
+          "silhouette": 0.0339,
+          "inertia": 182.99,
+          "seed_agreement_mean": 0.8257,
+          "seed_agreement_min": 0.7946,
+          "cluster_sizes": [
+            41,
+            62,
+            36,
+            7,
+            71,
+            69,
+            34
+          ],
+          "min_cluster_ratio": 0.0219,
+          "inertia_drop": 0.0281
+        },
+        {
+          "k": 8,
+          "silhouette": 0.0749,
+          "inertia": 182.65,
+          "seed_agreement_mean": 0.8262,
+          "seed_agreement_min": 0.8089,
+          "cluster_sizes": [
+            17,
+            39,
+            7,
+            4,
+            80,
+            28,
+            80,
+            65
+          ],
+          "min_cluster_ratio": 0.0125,
+          "inertia_drop": 0.0019
+        },
+        {
+          "k": 9,
+          "silhouette": 0.0719,
+          "inertia": 181.11,
+          "seed_agreement_mean": 0.861,
+          "seed_agreement_min": 0.8295,
+          "cluster_sizes": [
+            19,
+            12,
+            30,
+            89,
+            27,
+            11,
+            9,
+            64,
+            59
+          ],
+          "min_cluster_ratio": 0.0281,
+          "inertia_drop": 0.0084
+        },
+        {
+          "k": 10,
+          "silhouette": 0.0584,
+          "inertia": 178.94,
+          "seed_agreement_mean": 0.8285,
+          "seed_agreement_min": 0.813,
+          "cluster_sizes": [
+            55,
+            11,
+            118,
+            59,
+            33,
+            2,
+            10,
+            8,
+            12,
+            12
+          ],
+          "min_cluster_ratio": 0.0063,
+          "inertia_drop": 0.012
+        },
+        {
+          "k": 11,
+          "silhouette": 0.0757,
+          "inertia": 174.59,
+          "seed_agreement_mean": 0.8587,
+          "seed_agreement_min": 0.8556,
+          "cluster_sizes": [
+            50,
+            19,
+            26,
+            19,
+            7,
+            93,
+            11,
+            38,
+            16,
+            13,
+            28
+          ],
+          "min_cluster_ratio": 0.0219,
+          "inertia_drop": 0.0243
+        },
+        {
+          "k": 12,
+          "silhouette": 0.0279,
+          "inertia": 173.39,
+          "seed_agreement_mean": 0.8648,
+          "seed_agreement_min": 0.8588,
+          "cluster_sizes": [
+            25,
+            64,
+            62,
+            10,
+            22,
+            55,
+            24,
+            5,
+            3,
+            8,
+            26,
+            16
+          ],
+          "min_cluster_ratio": 0.0094,
+          "inertia_drop": 0.0069
+        }
+      ],
+      "best_k": 2,
+      "best_silhouette": 0.1415,
+      "elbow_k": 3,
+      "profiles": {
+        "2": [
+          {
+            "cluster": 0,
+            "n": 163,
+            "inter_mean": 18.18,
+            "inter_min": 1,
+            "inter_max": 60,
+            "top_dept": "计算机学院",
+            "dept": {
+              "计算机学院": 48,
+              "外国语学院": 36,
+              "经管学院": 34,
+              "艺术学院": 45
+            }
+          },
+          {
+            "cluster": 1,
+            "n": 157,
+            "inter_mean": 14.82,
+            "inter_min": 0,
+            "inter_max": 57,
+            "top_dept": "计算机学院",
+            "dept": {
+              "经管学院": 40,
+              "计算机学院": 48,
+              "艺术学院": 38,
+              "外国语学院": 31
+            }
+          }
+        ],
+        "3": [
+          {
+            "cluster": 0,
+            "n": 82,
+            "inter_mean": 23.33,
+            "inter_min": 2,
+            "inter_max": 60,
+            "top_dept": "经管学院",
+            "dept": {
+              "计算机学院": 24,
+              "外国语学院": 15,
+              "经管学院": 25,
+              "艺术学院": 18
+            }
+          },
+          {
+            "cluster": 1,
+            "n": 85,
+            "inter_mean": 12.55,
+            "inter_min": 0,
+            "inter_max": 43,
+            "top_dept": "计算机学院",
+            "dept": {
+              "艺术学院": 21,
+              "计算机学院": 27,
+              "外国语学院": 18,
+              "经管学院": 19
+            }
+          },
+          {
+            "cluster": 2,
+            "n": 153,
+            "inter_mean": 15.1,
+            "inter_min": 1,
+            "inter_max": 48,
+            "top_dept": "计算机学院",
+            "dept": {
+              "艺术学院": 44,
+              "计算机学院": 45,
+              "外国语学院": 34,
+              "经管学院": 30
+            }
+          }
+        ],
+        "4": [
+          {
+            "cluster": 0,
+            "n": 113,
+            "inter_mean": 19.79,
+            "inter_min": 1,
+            "inter_max": 60,
+            "top_dept": "计算机学院",
+            "dept": {
+              "计算机学院": 40,
+              "外国语学院": 20,
+              "经管学院": 30,
+              "艺术学院": 23
+            }
+          },
+          {
+            "cluster": 1,
+            "n": 53,
+            "inter_mean": 8.72,
+            "inter_min": 2,
+            "inter_max": 23,
+            "top_dept": "艺术学院",
+            "dept": {
+              "外国语学院": 14,
+              "艺术学院": 18,
+              "计算机学院": 10,
+              "经管学院": 11
+            }
+          },
+          {
+            "cluster": 2,
+            "n": 99,
+            "inter_mean": 18.57,
+            "inter_min": 1,
+            "inter_max": 48,
+            "top_dept": "计算机学院",
+            "dept": {
+              "艺术学院": 26,
+              "计算机学院": 34,
+              "外国语学院": 20,
+              "经管学院": 19
+            }
+          },
+          {
+            "cluster": 3,
+            "n": 55,
+            "inter_mean": 13.71,
+            "inter_min": 0,
+            "inter_max": 34,
+            "top_dept": "艺术学院",
+            "dept": {
+              "艺术学院": 16,
+              "经管学院": 14,
+              "计算机学院": 12,
+              "外国语学院": 13
+            }
+          }
+        ]
+      }
+    },
+    "raw": {
+      "rows": [
+        {
+          "k": 2,
+          "silhouette": 0.2591,
+          "inertia": 3013.57,
+          "seed_agreement_mean": 0.9692,
+          "seed_agreement_min": 0.9631,
+          "cluster_sizes": [
+            249,
+            71
+          ],
+          "min_cluster_ratio": 0.2219,
+          "inertia_drop": null
+        },
+        {
+          "k": 3,
+          "silhouette": 0.223,
+          "inertia": 2613.94,
+          "seed_agreement_mean": 0.8924,
+          "seed_agreement_min": 0.874,
+          "cluster_sizes": [
+            63,
+            207,
+            50
+          ],
+          "min_cluster_ratio": 0.1562,
+          "inertia_drop": 0.1326
+        },
+        {
+          "k": 4,
+          "silhouette": 0.1618,
+          "inertia": 2370.73,
+          "seed_agreement_mean": 0.8304,
+          "seed_agreement_min": 0.7869,
+          "cluster_sizes": [
+            93,
+            55,
+            145,
+            27
+          ],
+          "min_cluster_ratio": 0.0844,
+          "inertia_drop": 0.093
+        },
+        {
+          "k": 5,
+          "silhouette": 0.1516,
+          "inertia": 2316.27,
+          "seed_agreement_mean": 0.8411,
+          "seed_agreement_min": 0.8307,
+          "cluster_sizes": [
+            19,
+            83,
+            133,
+            57,
+            28
+          ],
+          "min_cluster_ratio": 0.0594,
+          "inertia_drop": 0.023
+        },
+        {
+          "k": 6,
+          "silhouette": 0.1417,
+          "inertia": 2113.66,
+          "seed_agreement_mean": 0.8272,
+          "seed_agreement_min": 0.788,
+          "cluster_sizes": [
+            20,
+            154,
+            45,
+            20,
+            32,
+            49
+          ],
+          "min_cluster_ratio": 0.0625,
+          "inertia_drop": 0.0875
+        },
+        {
+          "k": 7,
+          "silhouette": 0.1434,
+          "inertia": 2027.44,
+          "seed_agreement_mean": 0.8399,
+          "seed_agreement_min": 0.8155,
+          "cluster_sizes": [
+            57,
+            32,
+            29,
+            138,
+            34,
+            10,
+            20
+          ],
+          "min_cluster_ratio": 0.0312,
+          "inertia_drop": 0.0408
+        },
+        {
+          "k": 8,
+          "silhouette": 0.0973,
+          "inertia": 1986.6,
+          "seed_agreement_mean": 0.8587,
+          "seed_agreement_min": 0.8288,
+          "cluster_sizes": [
+            39,
+            29,
+            11,
+            68,
+            25,
+            27,
+            21,
+            100
+          ],
+          "min_cluster_ratio": 0.0344,
+          "inertia_drop": 0.0201
+        },
+        {
+          "k": 9,
+          "silhouette": 0.1038,
+          "inertia": 2048.89,
+          "seed_agreement_mean": 0.8379,
+          "seed_agreement_min": 0.8138,
+          "cluster_sizes": [
+            23,
+            40,
+            30,
+            33,
+            132,
+            6,
+            29,
+            4,
+            23
+          ],
+          "min_cluster_ratio": 0.0125,
+          "inertia_drop": -0.0314
+        },
+        {
+          "k": 10,
+          "silhouette": 0.102,
+          "inertia": 1947.56,
+          "seed_agreement_mean": 0.8847,
+          "seed_agreement_min": 0.8594,
+          "cluster_sizes": [
+            26,
+            60,
+            36,
+            17,
+            16,
+            12,
+            97,
+            26,
+            23,
+            7
+          ],
+          "min_cluster_ratio": 0.0219,
+          "inertia_drop": 0.0495
+        },
+        {
+          "k": 11,
+          "silhouette": 0.0919,
+          "inertia": 1942.89,
+          "seed_agreement_mean": 0.8765,
+          "seed_agreement_min": 0.8501,
+          "cluster_sizes": [
+            53,
+            41,
+            4,
+            5,
+            19,
+            25,
+            48,
+            24,
+            73,
+            12,
+            16
+          ],
+          "min_cluster_ratio": 0.0125,
+          "inertia_drop": 0.0024
+        },
+        {
+          "k": 12,
+          "silhouette": 0.0853,
+          "inertia": 1911.84,
+          "seed_agreement_mean": 0.8673,
+          "seed_agreement_min": 0.8591,
+          "cluster_sizes": [
+            19,
+            18,
+            16,
+            105,
+            13,
+            8,
+            15,
+            32,
+            25,
+            19,
+            28,
+            22
+          ],
+          "min_cluster_ratio": 0.025,
+          "inertia_drop": 0.016
+        }
+      ],
+      "best_k": 2,
+      "best_silhouette": 0.2591,
+      "elbow_k": 3,
+      "profiles": {
+        "2": [
+          {
+            "cluster": 0,
+            "n": 249,
+            "inter_mean": 11.25,
+            "inter_min": 0,
+            "inter_max": 37,
+            "top_dept": "计算机学院",
+            "dept": {
+              "经管学院": 60,
+              "艺术学院": 66,
+              "计算机学院": 73,
+              "外国语学院": 50
+            }
+          },
+          {
+            "cluster": 1,
+            "n": 71,
+            "inter_mean": 35.04,
+            "inter_min": 15,
+            "inter_max": 60,
+            "top_dept": "计算机学院",
+            "dept": {
+              "计算机学院": 23,
+              "外国语学院": 17,
+              "经管学院": 14,
+              "艺术学院": 17
+            }
+          }
+        ],
+        "3": [
+          {
+            "cluster": 0,
+            "n": 63,
+            "inter_mean": 25.22,
+            "inter_min": 13,
+            "inter_max": 46,
+            "top_dept": "计算机学院",
+            "dept": {
+              "艺术学院": 18,
+              "计算机学院": 21,
+              "外国语学院": 15,
+              "经管学院": 9
+            }
+          },
+          {
+            "cluster": 1,
+            "n": 207,
+            "inter_mean": 8.49,
+            "inter_min": 0,
+            "inter_max": 26,
+            "top_dept": "计算机学院",
+            "dept": {
+              "艺术学院": 55,
+              "计算机学院": 58,
+              "经管学院": 51,
+              "外国语学院": 43
+            }
+          },
+          {
+            "cluster": 2,
+            "n": 50,
+            "inter_mean": 38.88,
+            "inter_min": 20,
+            "inter_max": 60,
+            "top_dept": "计算机学院",
+            "dept": {
+              "计算机学院": 17,
+              "外国语学院": 9,
+              "经管学院": 14,
+              "艺术学院": 10
+            }
+          }
+        ],
+        "4": [
+          {
+            "cluster": 0,
+            "n": 93,
+            "inter_mean": 17.11,
+            "inter_min": 6,
+            "inter_max": 35,
+            "top_dept": "计算机学院",
+            "dept": {
+              "艺术学院": 20,
+              "计算机学院": 29,
+              "经管学院": 24,
+              "外国语学院": 20
+            }
+          },
+          {
+            "cluster": 1,
+            "n": 55,
+            "inter_mean": 24.65,
+            "inter_min": 13,
+            "inter_max": 39,
+            "top_dept": "计算机学院",
+            "dept": {
+              "计算机学院": 17,
+              "艺术学院": 16,
+              "外国语学院": 14,
+              "经管学院": 8
+            }
+          },
+          {
+            "cluster": 2,
+            "n": 145,
+            "inter_mean": 6.68,
+            "inter_min": 0,
+            "inter_max": 15,
+            "top_dept": "艺术学院",
+            "dept": {
+              "计算机学院": 40,
+              "外国语学院": 29,
+              "艺术学院": 43,
+              "经管学院": 33
+            }
+          },
+          {
+            "cluster": 3,
+            "n": 27,
+            "inter_mean": 50.93,
+            "inter_min": 34,
+            "inter_max": 60,
+            "top_dept": "计算机学院",
+            "dept": {
+              "计算机学院": 10,
+              "外国语学院": 4,
+              "经管学院": 9,
+              "艺术学院": 4
+            }
+          }
+        ]
+      }
+    }
+  },
+  "baseline_reference": {
+    "k": 2,
+    "silhouette_in_doc": 0.2712,
+    "reproduced_raw": 0.2591,
+    "reproduced_row_l2": 0.1415,
+    "note": "任务书 2.2 的 0.2712 只在原始 0/1 矩阵下可复现；train.py 实际用行 L2 归一化"
+  },
+  "elapsed_sec": 0.7
+}

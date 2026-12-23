@@ -1,0 +1,203 @@
+{
+  "generated_at": "2026-12-17 22:42:33",
+  "schema": {
+    "users": {
+      "rows": 320,
+      "cols": [
+        "user_id",
+        "age",
+        "dept",
+        "device",
+        "group_id",
+        "signup_day"
+      ],
+      "missing_cols": [],
+      "blank_cells": 0
+    },
+    "items": {
+      "rows": 60,
+      "cols": [
+        "item_id",
+        "title",
+        "category",
+        "owner_id",
+        "created_ts"
+      ],
+      "missing_cols": [],
+      "blank_cells": 0
+    },
+    "social": {
+      "rows": 971,
+      "cols": [
+        "src",
+        "dst",
+        "weight"
+      ],
+      "missing_cols": [],
+      "blank_cells": 0
+    },
+    "interactions": {
+      "rows": 5290,
+      "cols": [
+        "user_id",
+        "item_id",
+        "ts",
+        "hour",
+        "device",
+        "action",
+        "dwell_sec",
+        "is_noise"
+      ],
+      "missing_cols": [],
+      "blank_cells": 0
+    },
+    "texts": {
+      "rows": 900,
+      "cols": [
+        "text_id",
+        "text",
+        "label",
+        "label_source"
+      ],
+      "missing_cols": [],
+      "blank_cells": 0
+    },
+    "context": {
+      "rows": 5290,
+      "cols": [
+        "user_id",
+        "item_id",
+        "hour",
+        "device",
+        "is_weekend"
+      ],
+      "missing_cols": [],
+      "blank_cells": 0
+    }
+  },
+  "id_checks": {
+    "dup_user_item": 0,
+    "orphan_user": 0,
+    "orphan_item": 0,
+    "hour_out_of_range": 0,
+    "social_self_loop": 0,
+    "social_weight_range": [
+      0.3,
+      0.999
+    ]
+  },
+  "activity": {
+    "per_user_quantiles(p0,p10,p25,p50,p75,p90,p100)": [
+      0.0,
+      4.0,
+      6.0,
+      11.0,
+      23.0,
+      35.1,
+      60.0
+    ],
+    "per_user_gini": 0.4359,
+    "per_item_min_max": [
+      61,
+      121
+    ],
+    "per_item_gini": 0.104,
+    "cold_lt3": 10,
+    "cold_lt5": 38,
+    "zero_inter_users": 1,
+    "noise_ratio": 0.0499,
+    "action_dist": {
+      "click": 3987,
+      "collect": 1303
+    },
+    "dwell_mean": 153.4
+  },
+  "context": {
+    "is_evening_ratio": 0.252,
+    "device_dist": {
+      "ios": 1799,
+      "android": 1445,
+      "web": 2046
+    },
+    "hour_hist": {
+      "0": 227,
+      "1": 236,
+      "2": 210,
+      "3": 220,
+      "4": 210,
+      "5": 214,
+      "6": 219,
+      "7": 222,
+      "8": 187,
+      "9": 223,
+      "10": 225,
+      "11": 214,
+      "12": 231,
+      "13": 223,
+      "14": 249,
+      "15": 225,
+      "16": 205,
+      "17": 217,
+      "18": 222,
+      "19": 215,
+      "20": 221,
+      "21": 214,
+      "22": 221,
+      "23": 240
+    }
+  },
+  "annotation": {
+    "overall_kappa_rule_vs_gold": 0.8798,
+    "overall_agree": 0.9156,
+    "per_class_recall_of_rule": {
+      "abuse": 0.9,
+      "ad": 0.9105,
+      "normal": 0.9225,
+      "privacy": 0.9214
+    },
+    "groupA_n": 824,
+    "groupA_kappa": 1.0,
+    "groupA_agree": 1.0,
+    "groupB_n": 76,
+    "groupB_kappa": -0.3327,
+    "groupB_agree": 0.0,
+    "nb_train_on_A_n": 659,
+    "nb_acc_on_A": 1.0,
+    "nb_acc_on_B": 0.0,
+    "estimated_B_noise": 1.0,
+    "labels": [
+      "abuse",
+      "ad",
+      "normal",
+      "privacy"
+    ]
+  },
+  "class_ngram_jaccard": {
+    "abuse": {
+      "abuse": 1.0,
+      "ad": 0.6904,
+      "normal": 0.8371,
+      "privacy": 0.4904
+    },
+    "ad": {
+      "abuse": 0.6904,
+      "ad": 1.0,
+      "normal": 0.6746,
+      "privacy": 0.5283
+    },
+    "normal": {
+      "abuse": 0.8371,
+      "ad": 0.6746,
+      "normal": 1.0,
+      "privacy": 0.4588
+    },
+    "privacy": {
+      "abuse": 0.4904,
+      "ad": 0.5283,
+      "normal": 0.4588,
+      "privacy": 1.0
+    }
+  },
+  "text_dup": 779,
+  "elapsed_sec": 0.2
+}
