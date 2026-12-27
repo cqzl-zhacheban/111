@@ -8,6 +8,7 @@
 - `day02/`：数据与特征工程
 - `day03/`：逻辑回归超参数实验
 - `day04/`：K-Means 网格搜索 + 四模型统一对比
+- `day05/`：推荐基线复现（ItemKNN / MF）+ 切分口径修正
 - `ml/` `app/` `scripts/` `data/` `docs/` `reports/`：基线工程代码
 
 ## 运行
