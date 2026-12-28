@@ -1,0 +1,124 @@
+{
+  "config": {
+    "k": 16,
+    "epochs": 40,
+    "lr": 0.01,
+    "lam": 0.05,
+    "alpha": 0.6,
+    "split_random": "leave_out_random(0.2, seed=42)",
+    "split_time": "leave_out_by_time(0.2)"
+  },
+  "E1_reproduce": {
+    "random": {
+      "p@10": 0.1416,
+      "r@10": 0.467,
+      "cold_p@10": 0.01,
+      "cold_users": 20,
+      "sec": 2.2
+    },
+    "time": {
+      "p@10": 0.1388,
+      "r@10": 0.4577,
+      "cold_p@10": 0.01,
+      "cold_users": 20,
+      "sec": 4.5
+    }
+  },
+  "E2_alpha_sweep": [
+    {
+      "p@10": 0.1791,
+      "r@10": 0.5907,
+      "cold_p@10": 0.02,
+      "cold_users": 20,
+      "alpha": 0.0,
+      "diverged": false
+    },
+    {
+      "p@10": 0.1644,
+      "r@10": 0.5423,
+      "cold_p@10": 0.01,
+      "cold_users": 20,
+      "alpha": 0.2,
+      "diverged": false
+    },
+    {
+      "p@10": 0.1416,
+      "r@10": 0.467,
+      "cold_p@10": 0.01,
+      "cold_users": 20,
+      "alpha": 0.6,
+      "diverged": false
+    },
+    {
+      "p@10": 0.1194,
+      "r@10": 0.3938,
+      "cold_p@10": 0.01,
+      "cold_users": 20,
+      "alpha": 1.0,
+      "diverged": false
+    },
+    {
+      "alpha": 2.0,
+      "p@10": null,
+      "r@10": null,
+      "cold_p@10": null,
+      "diverged": true
+    }
+  ],
+  "E3_sign": {
+    "legacy(+)": {
+      "p@10": 0.1416,
+      "r@10": 0.467,
+      "cold_p@10": 0.01,
+      "cold_users": 20,
+      "social_dist_mean": 1.8655,
+      "p_norm_mean": 1.3246
+    },
+    "fixed(-)": {
+      "p@10": 0.195,
+      "r@10": 0.6433,
+      "cold_p@10": 0.03,
+      "cold_users": 20,
+      "social_dist_mean": 0.2131,
+      "p_norm_mean": 0.7853
+    },
+    "mf_ref": {
+      "p@10": 0.1791,
+      "r@10": 0.5907,
+      "cold_p@10": 0.02,
+      "cold_users": 20
+    }
+  },
+  "E4_user_structure": {
+    "cold_n": 20,
+    "warm_n": 300,
+    "cold_cnt_mean": 1.45,
+    "warm_cnt_mean": 14.3,
+    "cold_degree_mean": 6.45,
+    "warm_degree_mean": 6.04,
+    "cold_neighbor_active_mean": 13.0,
+    "warm_neighbor_active_mean": 13.19,
+    "cold_degree_zero_n": 0,
+    "cold_top10_popularity_overlap": {
+      "legacy": 0.145,
+      "fixed": 0.195
+    },
+    "pop_top10": [
+      3,
+      14,
+      19,
+      28,
+      34,
+      38,
+      39,
+      43,
+      54,
+      58
+    ]
+  },
+  "doc_baseline": {
+    "socialmf_p10": 0.1528,
+    "socialmf_cold_p10": 0.01
+  },
+  "elapsed_sec": 25.0
+}

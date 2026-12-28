@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+<rect width="720" height="420" fill="#ffffff"/>
+<text x="70" y="26" font-size="15" fill="#111827">轮廓系数随 k 变化（k-means++, n_init=10, seed=42）</text>
+<line x1="70" y1="364.0" x2="570" y2="364.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="368.0" font-size="11" fill="#6b7280" text-anchor="end">0.014</text>
+<line x1="70" y1="284.5" x2="570" y2="284.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="288.5" font-size="11" fill="#6b7280" text-anchor="end">0.0788</text>
+<line x1="70" y1="205.0" x2="570" y2="205.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="209.0" font-size="11" fill="#6b7280" text-anchor="end">0.144</text>
+<line x1="70" y1="125.5" x2="570" y2="125.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="129.5" font-size="11" fill="#6b7280" text-anchor="end">0.208</text>
+<line x1="70" y1="46.0" x2="570" y2="46.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="50.0" font-size="11" fill="#6b7280" text-anchor="end">0.273</text>
+<text x="70.0" y="384" font-size="11" fill="#6b7280" text-anchor="middle">2</text>
+<text x="195.0" y="384" font-size="11" fill="#6b7280" text-anchor="middle">4.5</text>
+<text x="320.0" y="384" font-size="11" fill="#6b7280" text-anchor="middle">7</text>
+<text x="445.0" y="384" font-size="11" fill="#6b7280" text-anchor="middle">9.5</text>
+<text x="570.0" y="384" font-size="11" fill="#6b7280" text-anchor="middle">12</text>
+<line x1="70" y1="364" x2="570" y2="364" stroke="#9ca3af"/>
+<line x1="70" y1="46" x2="70" y2="364" stroke="#9ca3af"/>
+<text x="320.0" y="406" font-size="12" fill="#374151" text-anchor="middle">k</text>
+<text x="16" y="205.0" font-size="12" fill="#374151" transform="rotate(-90 16 205.0)" text-anchor="middle">silhouette</text>
+<polyline points="70.0,207.5 120.0,240.4 170.0,297.7 220.0,282.4 270.0,321.7 320.0,339.6 370.0,289.2 420.0,292.9 470.0,309.5 520.0,288.3 570.0,347.0" fill="none" stroke="#2563eb" stroke-width="2"/>
+<line x1="586" y1="60" x2="610" y2="60" stroke="#2563eb" stroke-width="2"/>
+<text x="616" y="64" font-size="11" fill="#374151">row_l2（train.py 口径）</text>
+<polyline points="70.0,63.0 120.0,107.4 170.0,182.5 220.0,195.1 270.0,207.2 320.0,205.1 370.0,261.7 420.0,253.8 470.0,256.0 520.0,268.4 570.0,276.5" fill="none" stroke="#dc2626" stroke-width="2"/>
+<line x1="586" y1="80" x2="610" y2="80" stroke="#dc2626" stroke-width="2"/>
+<text x="616" y="84" font-size="11" fill="#374151">raw 0/1（任务书口径）</text>
+</svg>
