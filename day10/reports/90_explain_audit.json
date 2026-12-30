@@ -1,0 +1,131 @@
+{
+  "config": {
+    "k": 10,
+    "n_users": 100,
+    "n_items": 1000,
+    "model": "ItemKNN30"
+  },
+  "coverage": {
+    "has_any_fact": "1000/1000",
+    "has_any_fact_rate": 1.0,
+    "two_or_more_types": "994/1000",
+    "two_or_more_types_rate": 0.994,
+    "no_fact": 0
+  },
+  "fact_types": {
+    "co_view": 990,
+    "social": 871,
+    "popularity": 1000
+  },
+  "facts_per_item_mean": 2.86,
+  "verifiable": {
+    "ok": 2861,
+    "total": 2861,
+    "rate": 1.0
+  },
+  "polish": {
+    "total": 100,
+    "polished": 100,
+    "fallback_template": 0,
+    "polish_rate": 1.0
+  },
+  "explain_sec": 0.03,
+  "samples": [
+    {
+      "user": "u0127",
+      "item": "内容18",
+      "reason": "你读过《内容9》，它与本条被 74 人共读；你的 1/2 位同学也看过；全站 96 人看过（热度前 55%）。",
+      "facts": [
+        {
+          "type": "co_view",
+          "anchor_item": "i0009",
+          "anchor_title": "内容9",
+          "co_count": 74,
+          "sim": 0.7371
+        },
+        {
+          "type": "social",
+          "neighbor_n": 2,
+          "neighbor_hit": 1,
+          "ratio": 0.5
+        },
+        {
+          "type": "popularity",
+          "pop": 96,
+          "rank": 28,
+          "total_items": 60,
+          "percentile": 0.55
+        }
+      ],
+      "reason_types": [
+        "共同阅读",
+        "热门度",
+        "社交邻居"
+      ]
+    },
+    {
+      "user": "u0127",
+      "item": "内容54",
+      "reason": "你读过《内容9》，它与本条被 70 人共读；你的 1/2 位同学也看过；全站 96 人看过（热度前 58%）。",
+      "facts": [
+        {
+          "type": "co_view",
+          "anchor_item": "i0009",
+          "anchor_title": "内容9",
+          "co_count": 70,
+          "sim": 0.6972
+        },
+        {
+          "type": "social",
+          "neighbor_n": 2,
+          "neighbor_hit": 1,
+          "ratio": 0.5
+        },
+        {
+          "type": "popularity",
+          "pop": 96,
+          "rank": 26,
+          "total_items": 60,
+          "percentile": 0.583
+        }
+      ],
+      "reason_types": [
+        "共同阅读",
+        "热门度",
+        "社交邻居"
+      ]
+    },
+    {
+      "user": "u0127",
+      "item": "内容38",
+      "reason": "你读过《内容43》，它与本条被 70 人共读；你的 1/2 位同学也看过；全站 98 人看过（热度前 65%）。",
+      "facts": [
+        {
+          "type": "co_view",
+          "anchor_item": "i0043",
+          "anchor_title": "内容43",
+          "co_count": 70,
+          "sim": 0.7036
+        },
+        {
+          "type": "social",
+          "neighbor_n": 2,
+          "neighbor_hit": 1,
+          "ratio": 0.5
+        },
+        {
+          "type": "popularity",
+          "pop": 98,
+          "rank": 22,
+          "total_items": 60,
+          "percentile": 0.65
+        }
+      ],
+      "reason_types": [
+        "共同阅读",
+        "热门度",
+        "社交邻居"
+      ]
+    }
+  ]
+}

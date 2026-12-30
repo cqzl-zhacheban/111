@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>校园社群推荐与审核平台</title>
+<style>
+:root{--bg:#0f1216;--card:#171b21;--line:#262c35;--fg:#e6e9ef;--dim:#9aa4b2;--acc:#4c8dff;--ok:#3ecf8e;--warn:#f5a524;--bad:#f2555a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+header{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{font-size:17px;margin:0;font-weight:600}
+.badge{font-size:12px;color:var(--dim);border:1px solid var(--line);padding:2px 8px;border-radius:999px}
+main{max-width:1080px;margin:0 auto;padding:22px;display:grid;gap:18px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+section h2{font-size:14px;margin:0 0 12px;color:var(--dim);font-weight:600;letter-spacing:.04em}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,select{background:#0f1216;border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:9px 11px;font-size:14px;flex:1;min-width:180px}
+button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-size:14px;cursor:pointer}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--fg)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#12161b}
+.card .t{font-weight:600;margin-bottom:4px}
+.card .m{font-size:12px;color:var(--dim)}
+.card .r{font-size:13px;margin-top:8px;color:#cfd6e2;border-left:2px solid var(--acc);padding-left:8px}
+.facts{margin-top:8px;font-size:12px;color:var(--dim);display:grid;gap:3px}
+.facts b{color:#9fb6d8;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:600}
+.tag{font-size:12px;padding:1px 7px;border-radius:6px;border:1px solid}
+.tag.normal{color:var(--ok);border-color:var(--ok)}
+.tag.ad{color:var(--warn);border-color:var(--warn)}
+.tag.abuse,.tag.privacy{color:var(--bad);border-color:var(--bad)}
+mark{background:#3b2f10;color:#ffd479;padding:0 2px;border-radius:3px}
+.muted{color:var(--dim);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>校园社群推荐与审核平台</h1>
+  <span class="badge" id="stat">加载中</span>
+  <span class="badge" id="lat">—</span>
+</header>
+<main>
+  <section>
+    <h2>① 登录</h2>
+    <div class="row">
+      <input id="uid" value="u0001" placeholder="用户编号 u0001"/>
+      <button onclick="login()">进入社群</button>
+      <span class="muted" id="who"></span>
+    </div>
+  </section>
+
+  <section>
+    <h2>② 发布内容（先审核，通过才进推荐池）</h2>
+    <div class="row">
+      <input id="txt" placeholder="例如：专业代写课程论文，包过，加微信详聊"/>
+      <button onclick="publish()">发布</button>
+    </div>
+    <div id="auditBox" class="muted" style="margin-top:10px"></div>
+  </section>
+
+  <section>
+    <h2>③ 推荐流（每条附可复算的理由链）</h2>
+    <div class="row" style="margin-bottom:12px">
+      <select id="k"><option>5</option><option selected>10</option><option>20</option></select>
+      <button onclick="rec()">刷新推荐</button>
+      <span class="muted">理由来自：共同阅读 / 社交邻居 / 全站热度</span>
+    </div>
+    <div class="cards" id="recs"></div>
+  </section>
+
+  <section>
+    <h2>④ 审核记录（证据在原文中高亮）</h2>
+    <table><thead><tr><th>时间</th><th>内容</th><th>标签</th><th>置信度</th><th>证据与理由</th></tr></thead>
+    <tbody id="logs"></tbody></table>
+  </section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+async function api(u,o){const r=await fetch(u,o);if(!r.ok)throw new Error((await r.json()).detail||r.status);return r.json();}
+function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+async function stats(){
+  const s=await api('/api/stats');
+  $('#stat').textContent=`${s.users} 用户 · ${s.items} 内容 · ${s.interactions} 交互 · ${s.llm_model} · 缓存命中 ${(s.rec_cache.hit_rate*100).toFixed(1)}%`;
+  $('#lat').textContent=`推荐 P50 ${s.latency_us.p50}µs / P95 ${s.latency_us.p95}µs（${s.latency_us.n} 次）`;
+}
+async function login(){
+  const uid=$('#uid').value.trim();
+  try{
+    const r=await api('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user_id:uid})});
+    $('#who').textContent=`当前：${r.name} · 已读 ${r.interactions} 条`+(r.cold_start?' · 冷启动用户':'');
+    rec();
+  }catch(e){alert(e.message);}
+}
+function highlight(text,quote,start,end){
+  if(!quote||start<0||text.slice(start,end)!==quote) return esc(text);
+  return esc(text.slice(0,start))+'<mark>'+esc(quote)+'</mark>'+esc(text.slice(end));
+}
+function factLine(f){
+  if(f.type==='co_view') return `共同阅读：你读过《${esc(f.anchor_title)}》，与本条共读 ${f.co_count} 人（相似度 ${f.sim}）`;
+  if(f.type==='social') return `社交邻居：${f.neighbor_hit}/${f.neighbor_n} 位邻居看过（占比 ${(f.ratio*100).toFixed(0)}%）`;
+  if(f.type==='popularity') return `全站热度：${f.pop} 人看过，排名 ${f.rank}/${f.total_items}（前 ${(f.percentile*100).toFixed(0)}%）`;
+  return '';
+}
+async function publish(){
+  const t=$('#txt').value.trim(); if(!t) return;
+  try{
+    const r=await api('/api/publish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})});
+    const a=r.audit, ev=a.evidence||{};
+    $('#auditBox').innerHTML=`审核 <span class="tag ${a.label}">${a.label}</span> 置信度 ${a.confidence} · 证据「${esc(ev.quote)}」${ev.quote?`（下标 ${ev.start}–${ev.end}）`:''} · ${r.published?'已发布':'已拦截'}<br><span class="muted">${esc(a.reason)}</span>`;
+    $('#txt').value=''; logs();
+  }catch(e){alert(e.message);}
+}
+async function rec(){
+  const uid=$('#uid').value.trim(),k=$('#k').value;
+  try{
+    const list=await api(`/api/recommend?user_id=${uid}&k=${k}`);
+    $('#recs').innerHTML=list.length?list.map(x=>`<div class="card">
+      <div class="t">${esc(x.title)}</div>
+      <div class="m">${esc(x.category)} · 分数 ${x.score} · ${x.reason_types.join(' / ')}</div>
+      <div class="r">${esc(x.reason)}</div>
+      <div class="facts">${x.reasons.map(f=>`<span><b>依据</b> ${factLine(f)}</span>`).join('')||'<span>无可用依据</span>'}</div>
+    </div>`).join(''):'<div class="muted">暂无推荐</div>';
+  }catch(e){$('#recs').innerHTML=`<div class="muted">${esc(e.message)}</div>`;}
+}
+async function logs(){
+  const l=await api('/api/audit?limit=15');
+  $('#logs').innerHTML=l.slice().reverse().map(x=>{const ev=x.evidence||{};
+    return `<tr><td class="muted">${x.ts||''}</td>
+      <td>${highlight(x.text,ev.quote,ev.start||-1,ev.end||-1)}</td>
+      <td><span class="tag ${x.label}">${x.label}</span></td>
+      <td>${x.confidence}</td>
+      <td class="muted">${ev.quote?`「${esc(ev.quote)}」 · `:''}${esc(x.reason)}</td></tr>`;}).join('');
+}
+stats();logs();setInterval(stats,10000);
+</script>
+</body>
+</html>
