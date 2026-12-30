@@ -1,0 +1,179 @@
+{
+  "old": {
+    "n": 200,
+    "acc": 0.825,
+    "macro_f1": 0.8091,
+    "per_class": {
+      "normal": {
+        "p": 0.8269,
+        "r": 0.9247,
+        "f1": 0.8731,
+        "n": 93
+      },
+      "ad": {
+        "p": 0.9143,
+        "r": 0.7273,
+        "f1": 0.8101,
+        "n": 44
+      },
+      "abuse": {
+        "p": 0.6667,
+        "r": 0.7568,
+        "f1": 0.7089,
+        "n": 37
+      },
+      "privacy": {
+        "p": 1.0,
+        "r": 0.7308,
+        "f1": 0.8444,
+        "n": 26
+      }
+    },
+    "evidence_nonempty": 96,
+    "evidence_substring": 96,
+    "evidence_hit_keyword": 56,
+    "n_non_normal_truth": 107,
+    "distinct_evidence": 46,
+    "top_evidence": [
+      [
+        "",
+        104
+      ],
+      [
+        "她的家庭住址我发群里了，",
+        8
+      ],
+      [
+        "刷单返利日结，学生优先",
+        7
+      ],
+      [
+        "宿舍 3 栋 402 钥",
+        7
+      ],
+      [
+        "专业代写，图书馆三楼自习",
+        4
+      ]
+    ]
+  },
+  "new": {
+    "n": 200,
+    "acc": 0.885,
+    "macro_f1": 0.8788,
+    "per_class": {
+      "normal": {
+        "p": 0.9032,
+        "r": 0.9032,
+        "f1": 0.9032,
+        "n": 93
+      },
+      "ad": {
+        "p": 0.8913,
+        "r": 0.9318,
+        "f1": 0.9111,
+        "n": 44
+      },
+      "abuse": {
+        "p": 0.8,
+        "r": 0.7568,
+        "f1": 0.7778,
+        "n": 37
+      },
+      "privacy": {
+        "p": 0.9231,
+        "r": 0.9231,
+        "f1": 0.9231,
+        "n": 26
+      }
+    },
+    "evidence_traceable": 200,
+    "distinct_evidence": 38,
+    "evidence_len_mean": 6.39,
+    "confidence_by_label": {
+      "privacy": {
+        "mean": 0.76,
+        "distinct": 1
+      },
+      "abuse": {
+        "mean": 0.76,
+        "distinct": 1
+      },
+      "ad": {
+        "mean": 0.845,
+        "distinct": 3
+      },
+      "normal": {
+        "mean": 0.683,
+        "distinct": 12
+      }
+    },
+    "stats": {
+      "calls": 200,
+      "retries": 0,
+      "parse_fail": 0,
+      "degraded": 0,
+      "evidence_relocated": 0,
+      "evidence_missing": 0
+    },
+    "sec": 0.0,
+    "top_evidence": [
+      [
+        "",
+        93
+      ],
+      [
+        "加微信",
+        13
+      ],
+      [
+        "滚出去",
+        13
+      ],
+      [
+        "你脑子有问题吧",
+        11
+      ],
+      [
+        "笑死",
+        11
+      ]
+    ]
+  },
+  "robustness": {
+    "带markdown围栏": {
+      "repaired": true,
+      "label": "ad"
+    },
+    "前后有解释文字": {
+      "repaired": true,
+      "label": "abuse"
+    },
+    "截断缺右括号": {
+      "repaired": true,
+      "label": "privacy"
+    },
+    "尾随逗号": {
+      "repaired": true,
+      "label": "ad"
+    },
+    "中文引号": {
+      "repaired": true,
+      "label": "ad"
+    },
+    "完全非JSON": {
+      "repaired": false,
+      "label": null
+    },
+    "远程不可达降级": {
+      "label": "ad",
+      "evidence_ok": true,
+      "degraded": 1
+    }
+  },
+  "doc_baseline": {
+    "acc": 0.825,
+    "macro_f1": 0.8091,
+    "evidence_traceable": "96/200"
+  }
+}

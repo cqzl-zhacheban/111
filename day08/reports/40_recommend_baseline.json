@@ -1,0 +1,202 @@
+{
+  "splits": {
+    "random": {
+      "n_train": 4320,
+      "n_test": 970,
+      "cold_users_lt3": 20
+    },
+    "time": {
+      "n_train": 4320,
+      "n_test": 970,
+      "cold_users_lt3": 20
+    }
+  },
+  "results": {
+    "random": {
+      "popularity": {
+        "split": "random",
+        "p@10": 0.1275,
+        "r@10": 0.4206,
+        "coverage@10": 0.8833,
+        "cold_p@10": 0.03,
+        "cold_users": 20,
+        "n_train": 4320,
+        "sec": 0.01
+      },
+      "itemknn_top10": {
+        "split": "random",
+        "p@10": 0.1947,
+        "r@10": 0.6423,
+        "coverage@10": 0.9833,
+        "cold_p@10": 0.04,
+        "cold_users": 20,
+        "n_train": 4320,
+        "sec": 0.01
+      },
+      "itemknn_top30": {
+        "split": "random",
+        "p@10": 0.2153,
+        "r@10": 0.7103,
+        "coverage@10": 1.0,
+        "cold_p@10": 0.045,
+        "cold_users": 20,
+        "n_train": 4320,
+        "sec": 0.01
+      },
+      "itemknn_top50": {
+        "split": "random",
+        "p@10": 0.2097,
+        "r@10": 0.6918,
+        "coverage@10": 1.0,
+        "cold_p@10": 0.05,
+        "cold_users": 20,
+        "n_train": 4320,
+        "sec": 0.01
+      },
+      "mf_k8": {
+        "split": "random",
+        "p@10": 0.1669,
+        "r@10": 0.5505,
+        "coverage@10": 1.0,
+        "cold_p@10": 0.04,
+        "cold_users": 20,
+        "n_train": 4320,
+        "sec": 1.83
+      },
+      "mf_k16": {
+        "split": "random",
+        "p@10": 0.1791,
+        "r@10": 0.5907,
+        "coverage@10": 1.0,
+        "cold_p@10": 0.02,
+        "cold_users": 20,
+        "n_train": 4320,
+        "sec": 1.67
+      },
+      "mf_k32": {
+        "split": "random",
+        "p@10": 0.185,
+        "r@10": 0.6103,
+        "coverage@10": 1.0,
+        "cold_p@10": 0.025,
+        "cold_users": 20,
+        "n_train": 4320,
+        "sec": 1.72
+      },
+      "mf_buggy_k16": {
+        "split": "random",
+        "p@10": 0.1781,
+        "r@10": 0.5876,
+        "coverage@10": 1.0,
+        "cold_p@10": 0.02,
+        "cold_users": 20,
+        "n_train": 4320,
+        "sec": 1.46
+      }
+    },
+    "time": {
+      "popularity": {
+        "split": "time",
+        "p@10": 0.1278,
+        "r@10": 0.4216,
+        "coverage@10": 0.8833,
+        "cold_p@10": 0.02,
+        "cold_users": 20,
+        "n_train": 4320,
+        "sec": 0.01
+      },
+      "itemknn_top10": {
+        "split": "time",
+        "p@10": 0.2019,
+        "r@10": 0.666,
+        "coverage@10": 1.0,
+        "cold_p@10": 0.06,
+        "cold_users": 20,
+        "n_train": 4320,
+        "sec": 0.01
+      },
+      "itemknn_top30": {
+        "split": "time",
+        "p@10": 0.2141,
+        "r@10": 0.7062,
+        "coverage@10": 1.0,
+        "cold_p@10": 0.045,
+        "cold_users": 20,
+        "n_train": 4320,
+        "sec": 0.01
+      },
+      "itemknn_top50": {
+        "split": "time",
+        "p@10": 0.21,
+        "r@10": 0.6928,
+        "coverage@10": 1.0,
+        "cold_p@10": 0.045,
+        "cold_users": 20,
+        "n_train": 4320,
+        "sec": 0.01
+      },
+      "mf_k8": {
+        "split": "time",
+        "p@10": 0.1703,
+        "r@10": 0.5619,
+        "coverage@10": 1.0,
+        "cold_p@10": 0.03,
+        "cold_users": 20,
+        "n_train": 4320,
+        "sec": 1.66
+      },
+      "mf_k16": {
+        "split": "time",
+        "p@10": 0.1734,
+        "r@10": 0.5722,
+        "coverage@10": 1.0,
+        "cold_p@10": 0.01,
+        "cold_users": 20,
+        "n_train": 4320,
+        "sec": 1.75
+      },
+      "mf_k32": {
+        "split": "time",
+        "p@10": 0.1772,
+        "r@10": 0.5845,
+        "coverage@10": 1.0,
+        "cold_p@10": 0.025,
+        "cold_users": 20,
+        "n_train": 4320,
+        "sec": 1.8
+      },
+      "mf_buggy_k16": {
+        "split": "time",
+        "p@10": 0.1728,
+        "r@10": 0.5701,
+        "coverage@10": 1.0,
+        "cold_p@10": 0.015,
+        "cold_users": 20,
+        "n_train": 4320,
+        "sec": 1.56
+      }
+    }
+  },
+  "reproduce_vs_doc": {
+    "itemknn_top30": {
+      "doc": 0.2153,
+      "ours_random": 0.2153,
+      "diff": 0.0,
+      "ours_time": 0.2141
+    },
+    "mf_k16": {
+      "doc": 0.1709,
+      "ours_random": 0.1791,
+      "diff": 0.0082,
+      "ours_time": 0.1734
+    },
+    "cold_itemknn": {
+      "doc": 0.045,
+      "ours_random": 0.045,
+      "diff": 0.0,
+      "ours_time": 0.045
+    }
+  },
+  "topk_note": "P@10 理论上限 ≈ 每用户测试集命中数/10，本数据约 0.22",
+  "elapsed_sec": 13.6
+}
