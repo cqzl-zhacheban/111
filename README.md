@@ -10,6 +10,7 @@
 - `day04/`：K-Means 网格搜索 + 四模型统一对比
 - `day05/`：推荐基线复现（ItemKNN / MF）+ 切分口径修正
 - `day06/`：SocialMF 接入 + 冷启动 P@10≈0.01 归因
+- `day07/`：社交推荐改进方案与对比
 - `ml/` `app/` `scripts/` `data/` `docs/` `reports/`：基线工程代码
 
 ## 运行
